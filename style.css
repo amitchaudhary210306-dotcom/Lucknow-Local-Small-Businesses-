@@ -1,0 +1,222 @@
+ *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#333;
+}
+
+header{
+    background:#ffffff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#ff6b00;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    margin-left:20px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff6b00;
+}
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(135deg,#ff8c42,#ffb347);
+    color:white;
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+    margin-bottom:25px;
+}
+
+.hero input{
+    width:320px;
+    max-width:90%;
+    padding:15px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+}
+
+#categories{
+    padding:60px 8%;
+}
+
+#categories h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:32px;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    text-decoration:none;
+    color:#333;
+    padding:35px;
+    border-radius:18px;
+    text-align:center;
+    font-size:22px;
+    font-weight:600;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    background:#ff6b00;
+    color:white;
+}
+
+#about{
+    padding:70px 8%;
+    text-align:center;
+}
+
+#about h2{
+    margin-bottom:20px;
+}
+
+#about p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+gap:15px;
+}
+
+.hero h1{
+font-size:30px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+}
+const shops = {
+bakery:[
+{
+name:"Mr. Brown Bakery",
+rating:"4.7 ⭐",
+location:"Hazratganj, Lucknow",
+phone:"+91 98765 43210",
+time:"9:00 AM - 10:00 PM"
+},
+{
+name:"The Cherry Tree Bakery",
+rating:"4.6 ⭐",
+location:"Gomti Nagar, Lucknow",
+phone:"+91 91234 56789",
+time:"10:00 AM - 9:00 PM"
+},
+{
+name:"Classic Bakery",
+rating:"4.5 ⭐",
+location:"Aliganj, Lucknow",
+phone:"+91 99887 76655",
+time:"8:30 AM - 9:30 PM"
+}
+],
+
+cafe:[
+{
+name:"Roastery Coffee House",
+rating:"4.8 ⭐",
+location:"Gomti Nagar",
+phone:"+91 90000 11111",
+time:"9:00 AM - 11:00 PM"
+},
+{
+name:"Cafe Repertwahr",
+rating:"4.6 ⭐",
+location:"Hazratganj",
+phone:"+91 90000 22222",
+time:"10:00 AM - 10:00 PM"
+},
+{
+name:"The Hazelnut Factory",
+rating:"4.7 ⭐",
+location:"Ashiyana",
+phone:"+91 90000 33333",
+time:"9:00 AM - 10:00 PM"
+}
+]
+};
+
+const params=new URLSearchParams(window.location.search);
+const category=params.get("category");
+
+const shopList=document.getElementById("shopList");
+const title=document.getElementById("categoryTitle");
+
+if(category && shops[category]){
+
+title.innerHTML=category.toUpperCase()+" SHOPS";
+
+shops[category].forEach(shop=>{
+
+shopList.innerHTML+=
+
+<div class="shop-card">
+
+<h2>${shop.name}</h2>
+
+<p>${shop.rating}</p>
+
+<p>📍 ${shop.location}</p>
+
+<p>📞 ${shop.phone}</p>
+
+<p>🕒 ${shop.time}</p>
+
+<button>Call</button>
+
+<button>Location</button>
+
+</div>
+
+;
+
+});
+
+}
